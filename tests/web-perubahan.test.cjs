@@ -40,7 +40,7 @@ test('every feature card with a version points to a real changelog entry', () =>
   assert.equal((h.match(/<article class="f"/g) || []).length, 12);
   // Cards still badged must belong to the current version series (e.g. 1.10.x).
   const ser = v => v.split('.').slice(0, 2).join('.');
-  for (const n of ['Jadual ubat', 'Sesi vet', 'Jika saya hilang']) {
+  for (const n of ['Temujanji vet', 'Jadual ubat', 'Sesi vet', 'Jika saya hilang']) {
     const m = h.match(new RegExp(`<article class="f" data-v="([\\d.]+)" data-t="new">(?:(?!</article>).)*?${n}`, 's'));
     assert.ok(m, n); assert.equal(ser(m[1]), ser(CL[0].v), n);
   }
@@ -49,7 +49,7 @@ test('every feature card with a version points to a real changelog entry', () =>
 
 test('new screenshots exist and are used; app install screenshots are left alone', () => {
   const h = read('tentang.html');
-  for (const n of ['utama', 'tambah', 'ubat', 'sesi', 'hilang', 'stok', 'profil', 'jadual']) {
+  for (const n of ['utama', 'temu', 'ustok', 'stok', 'tambah', 'ubat', 'sesi', 'hilang']) {
     assert.ok(fs.existsSync(path.join(root, `img/web-${n}.webp`)), n);
     assert.match(h, new RegExp(`img/web-${n}\\.webp`));
   }
